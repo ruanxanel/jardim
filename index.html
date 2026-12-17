@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um jardim para você</title>
+<meta name="claude:search" content="Site romântico em português: uma carta de amor em envelope que se abre e revela um jardim de rosas, cada uma com uma mensagem. Tem pétalas caindo e luzinhas, em tons de ameixa, rosa e dourado.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ffe9ef;--rose:#ff9dbb;--paper:#ffffff12}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:500 21px/1.55 'Cormorant Garamond',serif;color:var(--ink);background:radial-gradient(ellipse at 15% 10%,#7b2a6b99,transparent 55%),radial-gradient(ellipse at 90% 85%,#c2406a77,transparent 55%),#1c0818 fixed;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:.2em 0;line-height:1.25;padding:0 .15em;background:linear-gradient(100deg,#ffc2d4,#f7d9a8,#ff86ad,#ffc2d4);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #ff6f9e77);animation:brilho 8s linear infinite}
+@keyframes brilho{to{background-position:250%}}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#inicio{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#inicio h1{font-size:clamp(48px,11vw,84px)}
+#env{position:relative;width:min(320px,82vw);aspect-ratio:3/2;margin:30px;border:0;border-radius:16px;background:linear-gradient(145deg,#ff8fb1,#b8275b);box-shadow:0 0 60px #ff5f9566,0 24px 50px #0008;animation:flutua 3s ease-in-out infinite}
+#env::before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(#e0527f,#8e1843);clip-path:polygon(0 0,100% 0,50% 58%)}
+#env span{position:absolute;left:50%;top:56%;translate:-50% -50%;font-size:58px}
+@keyframes flutua{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+</style>
+<section id="inicio"><h1>Para você, meu amor</h1><button id="env" aria-label="Abrir a carta"><span>🌹</span></button><p><i>toque no envelope para abrir</i></p></section>
+<style>
+#carta{max-width:600px;margin:auto;padding:48px 20px}
+.papel{background:var(--paper);border:1px solid #ffc2d433;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:34px 28px;border-radius:28px;box-shadow:0 0 70px #ff5f9526,inset 0 1px #fff2}
+.papel h2{font-size:52px}
+.papel p{animation:surge 1.2s both}
+.papel p:nth-of-type(2){animation-delay:.8s}.papel p:nth-of-type(3){animation-delay:1.6s}
+@keyframes surge{from{opacity:0;transform:translateY(12px)}}
+</style>
+<div id="conteudo" hidden>
+<section id="carta"><div class="papel"><h2>Meu amor,</h2>
+<p>Eu queria te dar flores, mas todas as flores murcham. Então plantei um jardim num lugar onde elas vão ficar para sempre.</p>
+<p>Cada rosa aqui guarda uma coisa que eu sinto por você. Toque em uma por uma, sem pressa.</p>
+<p><i>Com todo o meu amor ♥</i></p></div></section>
+<style>
+#jardim{max-width:760px;margin:auto;padding:10px 16px 70px}
+#jardim h2{font-size:58px}
+#rosas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.rosa{border:1px solid #ffc2d42e;border-radius:999px 999px 24px 24px;background:linear-gradient(#ffffff14,#ffffff05);box-shadow:inset 0 1px #fff2;padding:26px 6px 14px;transition:.4s}
+.rosa b{display:block;font-size:clamp(46px,12vw,76px);line-height:1.2;transition:.6s}
+.rosa:hover{transform:translateY(-5px)}
+.rosa.aberta{background:linear-gradient(#ff7ba43d,#8e184333);border-color:#ff9dbb88;box-shadow:0 0 38px #ff5f9566}
+.rosa.aberta b{filter:drop-shadow(0 0 14px #ff6f9e)}
+.luz{position:fixed;border-radius:50%;background:#ffe2b0;box-shadow:0 0 10px 3px #ffc88099;pointer-events:none;animation:pisca ease-in-out infinite}
+@keyframes pisca{0%,100%{opacity:.1}50%{opacity:.9;translate:0 -14px}}
+.rosa.aberta b{transform:scale(1.15) rotate(8deg)}
+#msg{min-height:3.2em;font-size:27px;font-style:italic;max-width:520px;margin:auto}
+#fim{margin-top:24px}
+#fim h2{font-size:clamp(46px,10vw,72px)}
+</style>
+<section id="jardim"><h2>O nosso jardim</h2><p id="conta">0 de 6 rosas abertas</p>
+<div id="rosas"></div><p id="msg" aria-live="polite"></p>
+<div id="fim" hidden><h2>Eu te amo</h2><p>Hoje, amanhã e em todas as primaveras. 💐</p></div>
+</section></div>
+<script>
+const m=["O seu sorriso é o meu lugar favorito no mundo.","Com você, até um dia comum vira lembrança bonita.","Eu amo o jeito que você me olha.","Você é a minha calma quando tudo faz barulho.","Se eu pudesse escolher de novo, escolheria você.","O meu plano preferido para o futuro é você."];
+const $=i=>document.getElementById(i),s=new Set;
+function petala(){if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const p=document.createElement('span');p.textContent=Math.random()<.7?'🌸':'🌹';
+p.style.cssText=`position:fixed;top:-40px;left:${Math.random()*95}%;font-size:${14+Math.random()*16}px;pointer-events:none;z-index:9`;
+document.body.appendChild(p);
+p.animate([{},{transform:`translate(${Math.random()*160-80}px,110vh) rotate(${Math.random()*720}deg)`,opacity:.3}],6000+Math.random()*5000).onfinish=()=>p.remove()}
+setInterval(petala,650);
+for(let i=0;i<45;i++){const l=document.createElement('i'),t=2+Math.random()*3;l.className='luz';l.style.cssText=`left:${Math.random()*99}%;top:${Math.random()*98}%;width:${t}px;height:${t}px;animation-duration:${3+Math.random()*5}s;animation-delay:-${Math.random()*6}s`;document.body.appendChild(l)}
+function abrir(){$('inicio').hidden=true;$('conteudo').hidden=false;scrollTo(0,0)}
+$('env').onclick=abrir;
+m.forEach((t,i)=>{const b=document.createElement('button');b.className='rosa';b.setAttribute('aria-label','Rosa '+(i+1));b.innerHTML='<b>🌱</b>';
+b.onclick=()=>{b.classList.add('aberta');b.firstChild.textContent='🌹';s.add(i);$('msg').textContent=t;$('conta').textContent=s.size+' de 6 rosas abertas';if(s.size==6)$('fim').hidden=false};
+$('rosas').appendChild(b)});
+</script></body></html>
